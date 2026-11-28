@@ -138,9 +138,9 @@ window.addEventListener('pageshow', updateTotal);
 if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      entry.target.classList.toggle('scroll-reveal', entry.isIntersecting);
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
     }
-  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.hero-copy, #services .section-heading, .service, .why-inner > h2, .reason, #team .section-heading, .team-card, #calculator .section-heading, .calc-summary, .contacts-inner').forEach((element) => observer.observe(element));
 }
 document.querySelectorAll('[data-book]').forEach((button) => button.addEventListener('click', openBooking));
