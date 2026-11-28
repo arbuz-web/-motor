@@ -138,10 +138,13 @@ window.addEventListener('pageshow', updateTotal);
 if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      entry.target.classList.toggle('scroll-reveal', entry.isIntersecting);
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.hero-copy, #services .section-heading, .service, .why-inner > h2, .reason, #team .section-heading, .team-card, #calculator .section-heading, .calc-summary, .contacts-inner').forEach((element) => observer.observe(element));
+  }, { rootMargin: '12px 0px' });
+  const sections = document.querySelectorAll(
+    '.hero-copy, .section-heading, .service, .why-inner > h2, .reason, .team-card, .contacts-inner'
+  );
+  sections.forEach((element) => observer.observe(element));
 }
 document.querySelectorAll('[data-book]').forEach((button) => button.addEventListener('click', openBooking));
 booking.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => booking.close()));

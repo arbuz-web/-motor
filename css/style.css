@@ -157,19 +157,11 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .hero-copy, #services .section-heading, .service, .why-inner > h2, .reason,
-  #team .section-heading, .team-card, #calculator .section-heading, .calc-summary, .contacts-inner {
-    transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .25, 1);
+  .scroll-reveal { animation: scroll-appear .42s ease-out; }
+  @keyframes scroll-appear {
+    from { opacity: .72; }
+    to { opacity: 1; }
   }
-  .hero-copy:not(.is-visible), #services .section-heading:not(.is-visible),
-  .service:not(.is-visible), .why-inner > h2:not(.is-visible), .reason:not(.is-visible),
-  #team .section-heading:not(.is-visible), .team-card:not(.is-visible),
-  #calculator .section-heading:not(.is-visible), .calc-summary:not(.is-visible),
-  .contacts-inner:not(.is-visible) {
-    opacity: .68;
-    transform: translateY(1rem);
-  }
-  .service.is-visible, .team-card.is-visible { transition-delay: .04s; }
 }
 
 .contacts { border-top: 1px solid var(--line); background: #c8d1dac4; }
