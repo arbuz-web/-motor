@@ -37,6 +37,7 @@ main {
 .brand { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; color: var(--white); font-size: 1.2rem; font-weight: 850; letter-spacing: .04em; text-decoration: none; }
 .brand-mark { width: 1.55rem; height: 1.05rem; background: var(--orange); clip-path: polygon(0 100%, 25% 0, 45% 0, 50% 45%, 78% 0, 100% 0, 78% 100%, 58% 100%, 70% 46%, 43% 92%, 30% 92%, 25% 46%, 15% 100%); }
 .nav { display: flex; flex-wrap: wrap; gap: .2rem clamp(1rem, 3vw, 2.3rem); }
+.button.mobile-book, .menu-toggle { display: none; }
 .nav a, .header-phone { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 600; text-decoration: none; }
 .nav a { color: #dce0e1; }
 .nav a:hover, .header-phone:hover { color: var(--orange); }
@@ -209,10 +210,18 @@ html:has(.booking[open]) { overflow: hidden; }
 
 @media (max-width: 38rem) {
   .team-grid { grid-template-columns: minmax(0, 1fr); }
-  .header-inner { min-height: 3.65rem; }
+  .header-inner { position: relative; min-height: 3.65rem; }
   .brand { gap: .4rem; font-size: 1rem; }
   .brand-mark { width: 1.25rem; height: .85rem; }
-  .nav { display: grid; grid-template-columns: repeat(2, auto); gap: 0 .75rem; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; padding: .6rem; border: 1px solid #68727a; border-radius: .3rem; background: transparent; }
+  .menu-toggle span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--white); transition: transform .25s ease, opacity .2s ease; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .nav { position: absolute; z-index: 5; top: calc(100% + 1px); left: -1.25rem; right: -1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; padding: .75rem 1.25rem 1rem; border-top: 1px solid #394147; background: var(--night); box-shadow: 0 12px 18px #11182738; opacity: 0; visibility: hidden; transform: translateY(-.5rem); transition: opacity .22s ease, visibility .22s ease, transform .22s ease; }
+  .nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav a { min-height: 2.8rem; }
+  .nav .mobile-book { display: inline-flex; width: 100%; margin-top: .4rem; }
   .nav a { font-size: .8rem; }
   .hero { display: flex; flex-direction: column-reverse; }
   .hero-inner { min-height: auto; }
@@ -226,6 +235,12 @@ html:has(.booking[open]) { overflow: hidden; }
   .service { min-height: 6.8rem; padding: .8rem .75rem; }
   .calc-layout, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { gap: .85rem; }
+}
+
+@media (max-width: 38rem) and (prefers-reduced-motion: no-preference) {
+  .scroll-reveal:not(:focus-within) { animation-duration: .9s; }
+  :is(.service, .team-card):nth-child(3n + 2).scroll-reveal,
+  :is(.service, .team-card):nth-child(3n + 3).scroll-reveal { animation-delay: 0s; }
 }
 
 /* Фото ремонтного бокса встроено для автономной работы демо. */

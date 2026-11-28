@@ -19,12 +19,16 @@
   <header class="header">
     <div class="wrap header-inner">
       <a class="brand" href="#main" aria-label="МОТОР — на главную"><span class="brand-mark" aria-hidden="true"></span>МОТОР</a>
-      <nav class="nav" aria-label="Основная навигация">
+      <nav class="nav" id="site-menu" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
         <a href="#calculator">Калькулятор</a>
         <a href="#team">Наша команда</a>
         <a href="#contacts">Контакты</a>
+        <button class="button button-primary mobile-book" type="button" data-book>Записаться</button>
       </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
       <a class="header-phone" href="tel:+74950000000">+7 (495) 000-00-00</a>
     </div>
   </header>

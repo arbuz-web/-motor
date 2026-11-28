@@ -115,6 +115,19 @@ calculator.append(...services.map(makeOption));
 bookingServices.append(...services.map(makeOption));
 updateTotal();
 calculator.addEventListener('change', updateTotal);
+const menuToggle = document.querySelector('.menu-toggle');
+const siteMenu = document.querySelector('#site-menu');
+menuToggle.addEventListener('click', () => {
+  const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!expanded));
+  menuToggle.setAttribute('aria-label', expanded ? 'Открыть меню' : 'Закрыть меню');
+  siteMenu.classList.toggle('is-open', !expanded);
+});
+siteMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Открыть меню');
+  siteMenu.classList.remove('is-open');
+}));
 document.querySelector('#calc-clear').addEventListener('click', () => {
   calculator.querySelectorAll('input:checked').forEach((input) => { input.checked = false; });
   calculator.querySelector('input').focus();
