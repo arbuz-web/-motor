@@ -136,13 +136,19 @@ document.querySelector('#calc-clear').addEventListener('click', () => {
 window.addEventListener('pageshow', updateTotal);
 
 if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const revealed = new WeakSet();
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      entry.target.classList.toggle('scroll-reveal', entry.isIntersecting);
+      if (entry.isIntersecting) {
+        entry.target.classList.add(revealed.has(entry.target) ? 'scroll-reveal-again' : 'scroll-reveal');
+        revealed.add(entry.target);
+      } else {
+        entry.target.classList.remove('scroll-reveal', 'scroll-reveal-again');
+      }
     }
-  }, { rootMargin: '12px 0px' });
+  }, { rootMargin: '24px 0px' });
   const sections = document.querySelectorAll(
-    '.hero-copy, .section-heading, .service, .why-inner > h2, .reason, .team-card, .contacts-inner'
+    '.hero-copy, .section-heading, .service, .why-inner > h2, .reason, .team-card, .contacts-inner > h2, .contact-grid > div'
   );
   sections.forEach((element) => observer.observe(element));
 }
