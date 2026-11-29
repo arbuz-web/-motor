@@ -171,10 +171,12 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .scroll-reveal { animation: scroll-appear .58s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s) both; }
-  :is(.service, .team-card):nth-child(3n + 2) { --reveal-delay: .07s; }
-  :is(.service, .team-card):nth-child(3n + 3) { --reveal-delay: .14s; }
-  .hero-copy.hero-enter > :is(h1, .hero-intro, .button) { animation: scroll-appear .55s cubic-bezier(.22, 1, .36, 1) both; }
+  .scroll-reveal { animation: section-appear .45s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes section-appear {
+    from { opacity: .85; translate: 0 8px; }
+    to { opacity: 1; translate: none; }
+  }
+  .hero-copy.hero-enter > :is(h1, .hero-intro, .button) { animation: section-appear .55s cubic-bezier(.22, 1, .36, 1) backwards; }
   .hero-copy > .hero-intro { animation-delay: .1s; }
   .hero-copy > .button { animation-delay: .2s; }
   .booking[open] { animation: scroll-appear .26s ease-out; }

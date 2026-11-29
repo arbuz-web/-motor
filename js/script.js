@@ -150,9 +150,9 @@ if (motion.matches && !window.location.hash) {
 if ('IntersectionObserver' in window && motion.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('scroll-reveal');
+      if (!entry.isIntersecting || entry.target.classList.contains('scroll-reveal')) continue;
       observer.unobserve(entry.target);
+      entry.target.classList.add('scroll-reveal');
     }
   }, { rootMargin: '24px 0px' });
   const sections = document.querySelectorAll(
