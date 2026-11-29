@@ -15,7 +15,7 @@ const services = Array.from(document.querySelectorAll('[data-service]'), (card) 
 
 const calculator = document.querySelector('#calc-services');
 const total = document.querySelector('#calc-total');
-const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const motion = window.matchMedia('(min-width: 38.01rem) and (prefers-reduced-motion: no-preference)');
 let totalAnimation;
 const booking = document.querySelector('#booking');
 const bookingForm = document.querySelector('#booking-form');

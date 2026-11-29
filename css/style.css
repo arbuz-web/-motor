@@ -290,6 +290,17 @@ html:has(.booking[open]) { overflow: hidden; }
   .menu-toggle span, .nav.is-open { animation: none; transition: none; }
 }
 
+@media (max-width: 38rem) {
+  html, *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  .scroll-reveal,
+  .hero-copy.hero-enter > :is(h1, .hero-intro, .button) {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+  }
+  .section-dark, .contacts { display: block; visibility: visible; opacity: 1; }
+}
+
 
 /* Фото ремонтного бокса встроено для автономной работы демо. */
 :root { --workshop-photo: url("../images/hero.jpg"); }
