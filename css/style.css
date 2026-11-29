@@ -117,12 +117,26 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .team-card h3 { color: var(--white); font-size: 1.45rem; }
 .team-card .team-role { margin: .2rem 0 .65rem; color: #ffb18b; font-size: .9rem; font-weight: 650; }
 
+.service-icon { width: 1.55rem; height: 1.55rem; fill: none; stroke: #9b451e; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.service .service-result strong { font: inherit; font-weight: 750; white-space: normal; }
+.service .service-time { font-size: .82rem; }
+.section-dark { color: var(--white); background: var(--night); }
+.why { color: var(--white); background: var(--night); }
+.why .reason p, .why .reason-more, .section-dark .reason p, .visit-steps p { color: #dce2e6; }
+.why .why-list, .section-dark .reason, .why .reason { border-color: #68727a; }
+.visit-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; padding-left: 1.5rem; }
+.visit-steps > li { padding: .8rem .5rem; border-top: 1px solid #68727a; }
+.visit-steps > li::marker { color: var(--orange); font-weight: 750; }
+.faq .reason summary::after { content: "+"; color: var(--orange); }
+.faq .reason[open] summary::after { content: "−"; }
+.route-button { margin-top: 1.5rem; text-decoration: none; }
+.mobile-actions { display: none; }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .nav a, .header-phone, .brand, .section-heading h2, .why-inner > h2,
   .service, .reason summary, .team-card, .contact-grid > div,
   .visit-inner a, .text-link, .button, #calc-clear {
-    transition: color .2s ease, background-color .22s ease, border-color .22s ease,
-      box-shadow .22s ease, transform .22s ease;
+    transition: transform .22s ease;
   }
   .nav a:hover, .header-phone:hover { transform: translateY(-2px); }
   .brand:hover { color: var(--orange); }
@@ -135,12 +149,12 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   }
   .service:hover, .service:focus-within, .team-card:hover, .team-card:focus-within {
     z-index: 1;
-    transform: translateY(-8px) scale(1.025);
-    box-shadow: 0 18px 34px #19232b30;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px #19232b26;
   }
   .team-card:hover { border-left-color: #ffd2b9; }
   .service .service-description, .team-card > p:last-child {
-    transition: color .3s ease, transform .38s cubic-bezier(.2, .75, .22, 1);
+    transition: transform .3s cubic-bezier(.2, .75, .22, 1);
   }
   .service:hover .service-description, .service:focus-within .service-description,
   .team-card:hover > p:last-child, .team-card:focus-within > p:last-child {
@@ -148,7 +162,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
     color: var(--ink);
   }
   .team-card:hover > p:last-child, .team-card:focus-within > p:last-child { color: #fff; }
-  .reason summary:hover { padding-inline: .45rem; background: #ffffff63; }
+  .reason summary:hover { background: #ffffff12; }
   .contact-grid > div:hover { border-color: var(--orange); transform: translateY(-2px); }
   .button:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #11182735; }
   .button:active { transform: translateY(0) scale(.98); }
@@ -157,15 +171,31 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .scroll-reveal { animation: scroll-appear .58s ease both; }
-  .scroll-reveal-again { animation: scroll-appear-again .28s ease-out both; }
+  .scroll-reveal { animation: scroll-appear .58s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s) both; }
+  :is(.service, .team-card):nth-child(3n + 2) { --reveal-delay: .07s; }
+  :is(.service, .team-card):nth-child(3n + 3) { --reveal-delay: .14s; }
+  .hero-copy.hero-enter > :is(h1, .hero-intro, .button) { animation: scroll-appear .55s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-copy > .hero-intro { animation-delay: .1s; }
+  .hero-copy > .button { animation-delay: .2s; }
+  .booking[open] { animation: scroll-appear .26s ease-out; }
+  .booking[open]::backdrop { animation: fade-in .26s ease-out; }
+  .booking.is-closing { animation: scroll-appear .22s ease-in reverse both; }
+  .booking.is-closing::backdrop { animation: fade-in .22s ease-in reverse both; }
+  #calc-services input:checked { animation: check-in .22s ease-out; }
   @keyframes scroll-appear {
-    from { opacity: 0; translate: 0 1.5rem; }
+    from { opacity: 0; translate: 0 20px; }
     to { opacity: 1; translate: 0 0; }
   }
-  @keyframes scroll-appear-again {
-    from { opacity: .88; translate: 0 .4rem; }
-    to { opacity: 1; translate: 0 0; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes check-in { from { transform: scale(.8); } to { transform: scale(1); } }
+  @supports selector(::details-content) {
+    .reason::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .26s ease, content-visibility .26s allow-discrete;
+    }
+    .reason[open]::details-content { grid-template-rows: 1fr; }
+    .reason > p { min-height: 0; overflow: hidden; padding-bottom: 0; }
   }
 }
 
@@ -206,6 +236,20 @@ html:has(.booking[open]) { overflow: hidden; }
 }
 
 @media (max-width: 38rem) {
+  body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+  .mobile-actions {
+    position: fixed;
+    z-index: 6;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    padding: .55rem max(1rem, env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    border-top: 1px solid #394147;
+    background: var(--night);
+  }
+  .mobile-call { border-color: #68727a; color: var(--white); text-decoration: none; }
+  .visit-steps { grid-template-columns: minmax(0, 1fr); }
   .team-grid { grid-template-columns: minmax(0, 1fr); }
   .header-inner { position: relative; min-height: 3.65rem; }
   .brand { gap: .4rem; font-size: 1rem; }
@@ -233,6 +277,15 @@ html:has(.booking[open]) { overflow: hidden; }
   .service { min-height: 6.8rem; padding: .8rem .75rem; }
   .calc-layout, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { gap: .85rem; }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :is(.button, .service, .team-card) { transition: transform .2s ease; }
+  :is(.button, .service, .team-card):active { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span, .nav.is-open { animation: none; transition: none; }
 }
 
 

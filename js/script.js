@@ -15,6 +15,8 @@ const services = Array.from(document.querySelectorAll('[data-service]'), (card) 
 
 const calculator = document.querySelector('#calc-services');
 const total = document.querySelector('#calc-total');
+const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+let totalAnimation;
 const booking = document.querySelector('#booking');
 const bookingForm = document.querySelector('#booking-form');
 const bookingServices = document.querySelector('#booking-services');
@@ -55,7 +57,14 @@ function selectedServices(container) {
 function updateTotal() {
   const selected = selectedServices(calculator);
   const sum = selected.reduce((amount, service) => amount + service.price, 0);
-  total.value = `${selected.length ? 'от ' : ''}${rubles.format(sum)} ₽`;
+  const nextTotal = `${selected.length ? 'от ' : ''}${rubles.format(sum)} ₽`;
+  if (total.value !== nextTotal) {
+    total.value = nextTotal;
+    if (motion.matches && total.animate) {
+      totalAnimation?.cancel();
+      totalAnimation = total.animate([{ opacity: .6, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    }
+  }
   const selection = document.querySelector('#calc-selection');
   selection.replaceChildren(...selected.map((service) => {
     const item = document.createElement('li');
@@ -135,25 +144,36 @@ document.querySelector('#calc-clear').addEventListener('click', () => {
 });
 window.addEventListener('pageshow', updateTotal);
 
-if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const revealed = new WeakSet();
+if (motion.matches && !window.location.hash) {
+  document.querySelector('.hero-copy').classList.add('hero-enter');
+}
+if ('IntersectionObserver' in window && motion.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add(revealed.has(entry.target) ? 'scroll-reveal-again' : 'scroll-reveal');
-        revealed.add(entry.target);
-      } else {
-        entry.target.classList.remove('scroll-reveal', 'scroll-reveal-again');
-      }
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('scroll-reveal');
+      observer.unobserve(entry.target);
     }
   }, { rootMargin: '24px 0px' });
   const sections = document.querySelectorAll(
-    '.hero-copy, .section-heading, .service, .why-inner > h2, .reason, .team-card, .contacts-inner > h2, .contact-grid > div'
+    '.section-heading, .service, .why-inner > h2, .team-card, .visit-steps > li, .contacts-inner > h2, .contact-grid > div'
   );
   sections.forEach((element) => observer.observe(element));
 }
 document.querySelectorAll('[data-book]').forEach((button) => button.addEventListener('click', openBooking));
-booking.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => booking.close()));
+async function closeBooking() {
+  if (booking.classList.contains('is-closing')) return;
+  booking.classList.add('is-closing');
+  const animation = motion.matches && booking.getAnimations?.().find((item) => item.animationName === 'scroll-appear');
+  if (animation) await animation.finished.catch(() => {});
+  booking.close();
+  booking.classList.remove('is-closing');
+}
+booking.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeBooking));
+booking.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeBooking();
+});
 dateField.addEventListener('change', updateTimes);
 nameField.addEventListener('input', () => nameField.setCustomValidity(''));
 bookingServices.addEventListener('change', () => { servicesError.hidden = true; });
