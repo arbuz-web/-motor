@@ -8,7 +8,7 @@
   --line: #cbd0cd;
   --orange: #ff8548;
   --white: #fff;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
@@ -239,6 +239,16 @@ html:has(.booking[open]) { overflow: hidden; }
 
 @media (max-width: 38rem) {
   body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+  .section { padding-block: 2.5rem; }
+  h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .hero-copy { padding-block: 1.6rem 1.35rem; }
+  .hero h1 { font-size: clamp(3.2rem, 14vw, 4.1rem); }
+  .visit-steps { gap: .55rem; }
+  .visit-steps > li { padding-block: .6rem; }
+  .service { min-height: 6rem; padding: .7rem; }
+  .team-card { padding: .9rem; }
+  .calc-summary { padding: 1rem; }
+  .contacts-inner h2 { margin-bottom: 1rem; }
   .mobile-actions {
     position: fixed;
     z-index: 6;
@@ -269,8 +279,7 @@ html:has(.booking[open]) { overflow: hidden; }
   .nav a { font-size: .8rem; }
   .hero { display: flex; flex-direction: column-reverse; }
   .hero-inner { min-height: auto; }
-  .hero-copy { max-width: 100%; padding-block: 2.15rem 1.7rem; }
-  .hero h1 { font-size: clamp(4.5rem, 18vw, 6rem); }
+  .hero-copy { max-width: 100%; }
   .hero-intro { margin-bottom: 1.1rem; }
   .hero-photo { position: relative; inset: auto; z-index: auto; aspect-ratio: 16 / 9; background-position: center 60%; }
   .hero-photo::after { content: none; }
